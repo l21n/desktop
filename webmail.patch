@@ -1,0 +1,158 @@
+diff --git a/desktop-policies/Bulwark.admx b/desktop-policies/Bulwark.admx
+index 42cbceb..de033c6 100644
+--- a/desktop-policies/Bulwark.admx
++++ b/desktop-policies/Bulwark.admx
+@@ -205,6 +205,16 @@
+       <list id="KeystoreAllowedOrigins_Value" valuePrefix=""/>
+     </elements>
+   </policy>
++  <policy name="KeystoreUnwrapGrant" class="Both" displayName="$(string.KeystoreUnwrapGrant)" explainText="$(string.KeystoreUnwrapGrant_Explain)" presentation="$(presentation.KeystoreUnwrapGrant)" key="Software\Policies\Bulwark\Desktop">
++    <parentCategory ref="Bulwark_Desktop_signIn"/>
++    <supportedOn ref="SUPPORTED_Bulwark_Desktop"/>
++    <elements>
++      <enum id="KeystoreUnwrapGrant_Value" valueName="KeystoreUnwrapGrant" required="true">
++        <item displayName="$(string.KeystoreUnwrapGrant_15m)"><value><string>15m</string></value></item>
++        <item displayName="$(string.KeystoreUnwrapGrant_always)"><value><string>always</string></value></item>
++      </enum>
++    </elements>
++  </policy>
+   <policy name="BrowserSignIn" class="Both" displayName="$(string.BrowserSignIn)" explainText="$(string.BrowserSignIn_Explain)" key="Software\Policies\Bulwark\Desktop" valueName="BrowserSignIn">
+     <parentCategory ref="Bulwark_Desktop_signIn"/>
+     <supportedOn ref="SUPPORTED_Bulwark_Desktop"/>
+diff --git a/desktop-policies/de-DE/Bulwark.adml b/desktop-policies/de-DE/Bulwark.adml
+index 21bff7e..63b64cd 100644
+--- a/desktop-policies/de-DE/Bulwark.adml
++++ b/desktop-policies/de-DE/Bulwark.adml
+@@ -63,6 +63,10 @@
+       <string id="KeystoreEnabled_Explain">Wenn deaktiviert, kann nichts in der App mit den Zertifikaten und Smartcards im Speicher des Betriebssystems signieren oder entschlüsseln, und niemand wird gefragt. Das hat Vorrang vor der Liste der Websites unten. Es gilt auch, wenn Plugins ausgeschaltet sind. Importierte Schlüssel sind nicht betroffen.</string>
+       <string id="KeystoreAllowedOrigins">Websites, die den Zertifikatspeicher des Systems verwenden dürfen</string>
+       <string id="KeystoreAllowedOrigins_Explain">Die Bulwark-Server, nach https-Adresse, deren Plugins mit den Zertifikaten im Speicher des Betriebssystems signieren und entschlüsseln dürfen, ohne dass der Benutzer für jede Website gefragt wird. Eine pro Zeile.</string>
++      <string id="KeystoreUnwrapGrant">Gültigkeitsdauer der Erlaubnis zum Entschlüsseln von E-Mails</string>
++      <string id="KeystoreUnwrapGrant_Explain">Die Erlaubnis erlischt standardmäßig nach 15 Minuten ohne Nutzung. Mit „Immer zulassen“ können Benutzer einer Website erlauben, E-Mails mit einem bestimmten Zertifikat auch nach einer Bildschirmsperre oder einem Neustart zu entschlüsseln. Unter „Datenschutz und Sicherheit“ können sie die Erlaubnis zurücknehmen. Vor dem Signieren fragt die App weiterhin jedes Mal.</string>
++      <string id="KeystoreUnwrapGrant_15m">Für 15 Minuten zulassen</string>
++      <string id="KeystoreUnwrapGrant_always">Immer zulassen</string>
+       <string id="BrowserSignIn">Anmeldung über den Browser anbieten</string>
+       <string id="BrowserSignIn_Explain">Wenn aktiviert oder nicht konfiguriert, bietet die Anmeldeseite „Mit Ihrem Browser anmelden“ an, damit Benutzer dort ihren Passwort-Manager, Passkeys und Ihr Single Sign-on verwenden können. Wenn deaktiviert, fehlt die Schaltfläche und die App lehnt den Vorgang ab. Das Formular in der App bleibt, sofern der Server nicht nur OAuth erlaubt.</string>
+       <string id="WipeOfflineData">Auf dem Gerät behaltene E-Mails löschen</string>
+@@ -99,6 +103,7 @@
+       <presentation id="AuthNegotiateDelegateAllowlist"><textBox refId="AuthNegotiateDelegateAllowlist_Value"><label>Server</label></textBox></presentation>
+       <presentation id="AutoSelectCertificateForUrls"><listBox refId="AutoSelectCertificateForUrls_Value">Regeln</listBox></presentation>
+       <presentation id="KeystoreAllowedOrigins"><listBox refId="KeystoreAllowedOrigins_Value">Adressen</listBox></presentation>
++      <presentation id="KeystoreUnwrapGrant"><dropdownList refId="KeystoreUnwrapGrant_Value" noSort="true" defaultItem="0">Gültigkeitsdauer der Erlaubnis zum Entschlüsseln von E-Mails</dropdownList></presentation>
+       <presentation id="WipeOfflineData"><textBox refId="WipeOfflineData_Value"><label>Löschcode</label></textBox></presentation>
+       <presentation id="DeveloperToolsAvailability"><decimalTextBox refId="DeveloperToolsAvailability_Value" defaultValue="2">Wert (0, 1 oder 2)</decimalTextBox></presentation>
+       <presentation id="FilesDriveLetter"><textBox refId="FilesDriveLetter_Value"><label>Laufwerksbuchstabe</label></textBox></presentation>
+diff --git a/desktop-policies/en-US/Bulwark.adml b/desktop-policies/en-US/Bulwark.adml
+index 2262e36..2a4eaa8 100644
+--- a/desktop-policies/en-US/Bulwark.adml
++++ b/desktop-policies/en-US/Bulwark.adml
+@@ -63,6 +63,10 @@
+       <string id="KeystoreEnabled_Explain">When disabled, nothing in the app can sign or decrypt with the certificates and smart cards in the operating system&apos;s store, and nobody is asked. This overrides the list of sites below. It also holds when plugins are turned off. Imported keys are not affected.</string>
+       <string id="KeystoreAllowedOrigins">Sites that may use the system certificate store</string>
+       <string id="KeystoreAllowedOrigins_Explain">The Bulwark servers, by https address, whose plugins may sign and decrypt with the certificates in the operating system&apos;s store, without the user being asked for each site. One per line.</string>
++      <string id="KeystoreUnwrapGrant">How long to remember permission to decrypt mail</string>
++      <string id="KeystoreUnwrapGrant_Explain">By default, permission expires after 15 minutes of inactivity. With Always allow, users can let a site decrypt mail with a particular certificate across screen locks and restarts. They can take back permission in Privacy &amp; security. Signing still asks every time.</string>
++      <string id="KeystoreUnwrapGrant_15m">Allow for 15 minutes</string>
++      <string id="KeystoreUnwrapGrant_always">Always allow</string>
+       <string id="BrowserSignIn">Offer sign-in through the browser</string>
+       <string id="BrowserSignIn_Explain">When enabled or not configured, the login page offers &quot;Sign in with your browser&quot;, so people can use their password manager, passkeys and your single sign-on there. When disabled, the button is gone and the app refuses the flow. The form in the app stays, unless the server only allows OAuth.</string>
+       <string id="WipeOfflineData">Delete mail kept on the device</string>
+@@ -99,6 +103,7 @@
+       <presentation id="AuthNegotiateDelegateAllowlist"><textBox refId="AuthNegotiateDelegateAllowlist_Value"><label>Servers</label></textBox></presentation>
+       <presentation id="AutoSelectCertificateForUrls"><listBox refId="AutoSelectCertificateForUrls_Value">Rules</listBox></presentation>
+       <presentation id="KeystoreAllowedOrigins"><listBox refId="KeystoreAllowedOrigins_Value">Addresses</listBox></presentation>
++      <presentation id="KeystoreUnwrapGrant"><dropdownList refId="KeystoreUnwrapGrant_Value" noSort="true" defaultItem="0">How long to remember permission to decrypt mail</dropdownList></presentation>
+       <presentation id="WipeOfflineData"><textBox refId="WipeOfflineData_Value"><label>Wipe code</label></textBox></presentation>
+       <presentation id="DeveloperToolsAvailability"><decimalTextBox refId="DeveloperToolsAvailability_Value" defaultValue="2">Value (0, 1 or 2)</decimalTextBox></presentation>
+       <presentation id="FilesDriveLetter"><textBox refId="FilesDriveLetter_Value"><label>Drive letter</label></textBox></presentation>
+diff --git a/desktop-policies/org.bulwarkmail.desktop.mobileconfig b/desktop-policies/org.bulwarkmail.desktop.mobileconfig
+index e412906..fd0c811 100644
+--- a/desktop-policies/org.bulwarkmail.desktop.mobileconfig
++++ b/desktop-policies/org.bulwarkmail.desktop.mobileconfig
+@@ -67,6 +67,8 @@
+       <array>
+         <string>https://mail.example.com</string>
+       </array>
++      <key>KeystoreUnwrapGrant</key>
++      <string>15m</string>
+       <key>BrowserSignIn</key>
+       <true/>
+       <key>OpenWithEnabled</key>
+diff --git a/desktop-policies/policies.json b/desktop-policies/policies.json
+index 9a249bf..d784fb7 100644
+--- a/desktop-policies/policies.json
++++ b/desktop-policies/policies.json
+@@ -28,6 +28,7 @@
+   "KeystoreAllowedOrigins": [
+     "https://mail.example.com"
+   ],
++  "KeystoreUnwrapGrant": "15m",
+   "BrowserSignIn": true,
+   "OpenWithEnabled": true,
+   "DeveloperToolsAvailability": 2,
+diff --git a/lib/desktop/__tests__/policy-schema.test.ts b/lib/desktop/__tests__/policy-schema.test.ts
+index daaa823..92afaea 100644
+--- a/lib/desktop/__tests__/policy-schema.test.ts
++++ b/lib/desktop/__tests__/policy-schema.test.ts
+@@ -32,7 +32,7 @@ describe('the schema', () => {
+       'InstanceUrl', 'AllowStandalone', 'AllowedJmapServers', 'AllowInsecureInstance', 'UpdateChannel', 'AutoUpdate',
+       'PluginsMode', 'PluginAllowlist', 'OfflineEnabled', 'AppLockRequired', 'AppLockTimeoutMinutes', 'AppLockPinMinLength', 'AppLockHelloAllowed', 'TelemetryAllowed',
+       'CrashReportsAllowed', 'QuickComposeShortcut', 'AuthServerAllowlist', 'AuthNegotiateDelegateAllowlist',
+-      'AutoSelectCertificateForUrls', 'KeystoreEnabled', 'KeystoreAllowedOrigins', 'BrowserSignIn', 'WipeOfflineData',
++      'AutoSelectCertificateForUrls', 'KeystoreEnabled', 'KeystoreAllowedOrigins', 'KeystoreUnwrapGrant', 'BrowserSignIn', 'WipeOfflineData',
+       'OpenWithEnabled', 'DeveloperToolsAvailability', 'RecentFilesInAttach', 'FilesDriveEnabled', 'FilesFolderSyncEnabled', 'FilesDriveLetter',
+       'ComposeInNewWindow',
+     ]);
+@@ -158,7 +158,7 @@ describe('precedence', () => {
+ });
+ 
+ describe('only a forced value counts for what decides what is allowed', () => {
+-  it.each(['AllowStandalone', 'AllowedJmapServers', 'AllowInsecureInstance', 'PluginsMode', 'PluginAllowlist', 'AuthServerAllowlist', 'AuthNegotiateDelegateAllowlist', 'AutoSelectCertificateForUrls', 'KeystoreAllowedOrigins', 'WipeOfflineData'] as const)('%s', (key) => {
++  it.each(['AllowStandalone', 'AllowedJmapServers', 'AllowInsecureInstance', 'PluginsMode', 'PluginAllowlist', 'AuthServerAllowlist', 'AuthNegotiateDelegateAllowlist', 'AutoSelectCertificateForUrls', 'KeystoreAllowedOrigins', 'KeystoreUnwrapGrant', 'WipeOfflineData'] as const)('%s', (key) => {
+     expect(POLICY_SCHEMA[key].forcedOnly).toBe(true);
+   });
+ 
+diff --git a/lib/desktop/policy-schema.ts b/lib/desktop/policy-schema.ts
+index 35f8e18..bd6c85d 100644
+--- a/lib/desktop/policy-schema.ts
++++ b/lib/desktop/policy-schema.ts
+@@ -80,6 +80,7 @@ export interface PolicyValues {
+   AutoSelectCertificateForUrls: CertificateRule[];
+   KeystoreEnabled: boolean;
+   KeystoreAllowedOrigins: string[];
++  KeystoreUnwrapGrant: '15m' | 'always';
+   BrowserSignIn: boolean;
+   WipeOfflineData: string | null;
+   OpenWithEnabled: boolean;
+@@ -449,6 +450,23 @@ export const POLICY_SCHEMA: Record<PolicyKey, PolicyDefinition> = {
+       de: 'Die Bulwark-Server, nach https-Adresse, deren Plugins mit den Zertifikaten im Speicher des Betriebssystems signieren und entschlüsseln dürfen, ohne dass der Benutzer für jede Website gefragt wird. Eine pro Zeile.',
+     },
+   },
++  KeystoreUnwrapGrant: {
++    category: 'signIn',
++    forcedOnly: true,
++    type: 'enum',
++    default: '15m',
++    onInvalid: '15m',
++    sample: '15m',
++    values: [
++      { value: '15m', title: { en: 'Allow for 15 minutes', de: 'Für 15 Minuten zulassen' } },
++      { value: 'always', title: { en: 'Always allow', de: 'Immer zulassen' } },
++    ],
++    title: { en: 'How long to remember permission to decrypt mail', de: 'Gültigkeitsdauer der Erlaubnis zum Entschlüsseln von E-Mails' },
++    description: {
++      en: 'By default, permission expires after 15 minutes of inactivity. With Always allow, users can let a site decrypt mail with a particular certificate across screen locks and restarts. They can take back permission in Privacy & security. Signing still asks every time.',
++      de: 'Die Erlaubnis erlischt standardmäßig nach 15 Minuten ohne Nutzung. Mit „Immer zulassen“ können Benutzer einer Website erlauben, E-Mails mit einem bestimmten Zertifikat auch nach einer Bildschirmsperre oder einem Neustart zu entschlüsseln. Unter „Datenschutz und Sicherheit“ können sie die Erlaubnis zurücknehmen. Vor dem Signieren fragt die App weiterhin jedes Mal.',
++    },
++  },
+   BrowserSignIn: {
+     category: 'signIn',
+     type: 'boolean',
+@@ -1091,6 +1109,7 @@ export const POLICY_CONSUMERS: Record<PolicyKey, PolicyConsumer> = {
+   AutoSelectCertificateForUrls: { repo: 'shell', file: 'src/main/features/client-certificates.ts' },
+   KeystoreEnabled: { repo: 'shell', file: 'src/main/features/policies.ts' },
+   KeystoreAllowedOrigins: { repo: 'shell', file: 'src/main/features/policies.ts' },
++  KeystoreUnwrapGrant: { repo: 'shell', file: 'src/main/features/policies.ts' },
+   BrowserSignIn: { repo: 'shell', file: 'src/main/features/browser-sign-in.ts' },
+   OpenWithEnabled: { repo: 'shell', file: 'src/main/features/os-default-app.ts' },
+   DeveloperToolsAvailability: { repo: 'shell', file: 'src/main/features/dev-tools.ts' },
